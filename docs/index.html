@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HydroBot is an ESP32 capstone prototype that monitors three plants and moves one watering hose between them. See the firmware, hardware, and verification work.">
+  <meta name="theme-color" content="#13251e">
+  <title>HydroBot · Smart irrigation capstone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="intro">
+    <header class="site-header shell">
+      <a class="wordmark" href="#top">HydroBot</a>
+      <nav aria-label="Project sections">
+        <a href="#system">System</a>
+        <a href="#testing">Testing</a>
+        <a href="#build">Build photos</a>
+      </nav>
+      <a class="repo-link" href="https://github.com/Joskey23/HydroBot">GitHub repository</a>
+    </header>
+  </div>
+  <main id="main">
+    <div class="intro">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="context">Multimedia University team capstone · 2024</p>
+          <h1 id="hero-title">HydroBot<span>.</span></h1>
+          <p class="hero-tagline">One moving hose waters three plants.</p>
+          <p class="hero-description">An ESP32 reads soil moisture, moves the hose to the selected pot, and controls a timed watering cycle. The team’s app displays sensor readings sent through Firebase.</p>
+          <a class="button" href="#system">Explore the system</a>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/prototype.webp" width="1280" height="960" alt="The built HydroBot prototype with three pots below a horizontal rail and a water tank behind it" fetchpriority="high">
+          <figcaption>The capstone prototype</figcaption>
+        </figure>
+      </section>
+    </div>
+    <div class="shell body-content">
+      <section class="section" id="system" aria-labelledby="system-title">
+        <div class="section-intro">
+          <h2 id="system-title">How it works</h2>
+          <p>Each pot has its own moisture probe. A single pump and a movable hose serve all three.</p>
+        </div>
+        <ol class="sequence">
+          <li><h3>Read the soil</h3><p>Three capacitive probes feed readings to the ESP32, which uses calibrated thresholds to identify a dry pot.</p></li>
+          <li><h3>Move and water</h3><p>A 17HS4401 stepper and L293D driver move the hose along the rail. A transistor switches the 5 V pump for a timed dose.</p></li>
+          <li><h3>Report the readings</h3><p>The ESP32 sends soil moisture, tank level, temperature, and humidity to Firebase over Wi-Fi for the mobile app.</p></li>
+        </ol>
+        <div class="contribution">
+          <h3>My contribution</h3>
+          <p>I worked on the C++ firmware for sensor acquisition, motor and pump control, manual stop handling, and Firebase updates. I also soldered prototype circuits and helped test the integrated hardware.</p>
+          <p class="signature">Josiah Wong Kee Yi</p>
+        </div>
+      </section>
+      <section class="section" id="testing" aria-labelledby="testing-title">
+        <div class="section-intro">
+          <h2 id="testing-title">What we tested</h2>
+          <p>We checked watering and app updates at hourly intervals during a prototype run.</p>
+        </div>
+        <div class="test-grid">
+          <article class="test-result"><p class="duration">5 <span>hours</span></p><h3>Irrigation checks</h3><p>Each of the three pots completed the watering sequence at the hourly checks during the first five hours.</p></article>
+          <article class="test-result"><p class="duration">12 <span>hours</span></p><h3>Sensor reporting</h3><p>Sensor data was still updating in the app at the hourly checks throughout the 12-hour run.</p></article>
+        </div>
+        <div class="debug-note">
+          <h3>Debugging the demo</h3>
+          <p>The pump stayed on and the carriage failed to return. Swapping the battery-based power setup for a bench supply restored normal operation and gave us a way to investigate the original power path.</p>
+        </div>
+      </section>
+      <section class="section" id="build" aria-labelledby="build-title">
+        <div class="section-intro">
+          <h2 id="build-title">Inside the build</h2>
+          <p>The motor positions the hose above the pots. The electronics enclosure houses the controller and power circuits.</p>
+        </div>
+        <div class="photo-grid">
+          <figure>
+            <img src="assets/top-view.webp" width="960" height="1280" loading="lazy" alt="Top view of the tank, three plant pots, and stepper-driven carriage rail">
+            <figcaption>Tank, rail, and pot arrangement</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/assembled-electronics.webp" width="607" height="807" loading="lazy" alt="Wired prototype electronics inside an opened enclosure">
+            <figcaption>Assembled prototype electronics</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="next-step" aria-labelledby="next-step-title">
+        <h2 id="next-step-title">Proposed firmware improvement</h2>
+        <p>Add a backup schedule for each pot when its moisture sensor fails. The controller would cap each watering dose, report the fault in the app, and return to moisture-based control after several valid readings.</p>
+      </section>
+    </div>
+  </main>
+  <div class="shell body-content">
+    <footer class="site-footer">
+      <p>HydroBot team capstone · Project write-up by Josiah Wong Kee Yi</p>
+      <a href="https://github.com/Joskey23/HydroBot">View GitHub repository</a>
+    </footer>
+  </div>
+</body>
+</html>
